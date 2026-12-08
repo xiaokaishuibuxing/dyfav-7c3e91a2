@@ -223,6 +223,17 @@ const mh = location.hash.match(/^#months?$/);
 if (mh) setView('month');
 const m = location.hash.match(/^#(cat|month)(\d+)$/);
 if (m) { setView(m[1]); openFolder(m[1], +m[2]); }
+
+// 自动检测新版本：主屏幕图标打开时也能拿到最新页面
+fetch('version.json?ts=' + Date.now(), {cache: 'no-store'}).then(r => r.json()).then(v => {
+  const cur = localStorage.getItem('dyfav_ver');
+  if (v.version && cur && cur !== v.version) {
+    localStorage.setItem('dyfav_ver', v.version);
+    location.reload();
+  } else if (v.version && cur !== v.version) {
+    localStorage.setItem('dyfav_ver', v.version);
+  }
+}).catch(() => {});
 </script>
 </body>
 </html>
