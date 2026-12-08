@@ -97,7 +97,7 @@ footer { margin-top: 48px; font-size: 12px; color: var(--ink-faint); text-align:
 </div>
 </header>
 <div class="grid" id="grid"></div>
-<div id="monthView"></div>
+<div id="monthView" class="hidden"></div>
 <div id="listView" class="hidden" aria-live="polite">
   <div class="topbar">
     <button class="back" id="backBtn" type="button">‹ 返回</button>
@@ -220,7 +220,7 @@ document.getElementById('luckyBtn').addEventListener('click', () => {
 });
 
 const mh = location.hash.match(/^#months?$/);
-if (mh) setView('month');
+setView(mh ? 'month' : 'cat');
 const m = location.hash.match(/^#(cat|month)(\d+)$/);
 if (m) { setView(m[1]); openFolder(m[1], +m[2]); }
 
