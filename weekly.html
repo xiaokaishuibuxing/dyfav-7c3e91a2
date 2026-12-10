@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每周收藏总结</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="apple-touch-icon.png">
+<style>
+:root {
+  --bg: #faf9f5; --ink: #141413; --ink-soft: #6e6b64; --ink-faint: #a8a49b;
+  --accent: #d97757; --accent-deep: #c15f3c; --card: #ffffff; --line: #e8e5dd;
+  --serif: "Copernicus", "Songti SC", "STSong", Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #262624; --ink: #f0efe9; --ink-soft: #b3afa5; --ink-faint: #7d796f;
+    --accent: #d97757; --accent-deep: #e08a6d; --card: #30302d; --line: #3e3d38;
+  }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.6; padding: 0 20px 72px; min-height: 100vh; }
+@media (min-width: 640px) { body { max-width: 680px; margin: 0 auto; } }
+header { padding: 56px 0 8px; }
+h1 { font-family: var(--serif); font-size: 34px; line-height: 1.28; font-weight: 600; letter-spacing: .01em; }
+.count { color: var(--ink-soft); font-size: 15px; margin-top: 8px; }
+.week { background: var(--card); border: 1px solid var(--line); border-radius: 14px; margin-top: 18px; overflow: hidden; }
+.weekhead { display: flex; align-items: baseline; gap: 12px; padding: 18px 20px; cursor: pointer; user-select: none; }
+.weekhead:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.weekhead h2 { font-family: var(--serif); font-size: 19px; font-weight: 600; flex: 1; }
+.weekhead .badge { font-size: 12px; color: var(--accent-deep); border: 1px solid var(--accent); border-radius: 999px; padding: 2px 10px; white-space: nowrap; }
+.weekhead .nums { font-size: 13px; color: var(--ink-faint); white-space: nowrap; }
+.weekbody { display: none; padding: 0 20px 20px; }
+.week.open .weekbody { display: block; }
+.weekbody h3 { font-size: 13px; color: var(--ink-faint); font-weight: 600; letter-spacing: .08em; margin: 14px 0 6px; }
+.weekbody p { font-size: 15px; }
+.catline { display: flex; align-items: baseline; gap: 10px; font-size: 15px; padding: 3px 0; }
+.catline .cn { min-width: 0; }
+.catline .cc { color: var(--ink-faint); font-size: 13px; }
+.catbar { height: 4px; border-radius: 2px; background: var(--accent); margin: 2px 0 8px; }
+.hl { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit; align-items: flex-start; }
+.hl:last-child { border-bottom: none; }
+.hl img { width: 64px; height: 85px; object-fit: cover; border-radius: 8px; flex: none; background: linear-gradient(160deg, #f0d9c8, #e5b896); }
+.hl .d { font-size: 15px; line-height: 1.45; }
+.hl .a { font-size: 12px; color: var(--ink-faint); margin-top: 2px; }
+.note { font-size: 13px; color: var(--ink-faint); margin-top: 14px; }
+.hidden { display: none; }
+</style>
+</head>
+<body data-visualization-style="lifestyle-consumption">
+<header>
+<h1>每周总结</h1>
+<p class="count">1 周</p>
+</header>
+<div id="weeks"></div>
+<script>
+const PAGE_VER = '1796924856';
+const WEEKS = [{"range": "2026-12-08 ~ 2026-12-14", "status": "ongoing", "added": 4, "removed": 9, "total_end": 1086, "cats": {"生活碎片与其他": 3}, "topics": "本周新增以生活记录为主：一次临时起意的夜爬登山，一组手写手账字体内容；另有 1 条未记录分类。", "hotspots": "", "highlights": ["7226231890980687163", "7716883676185776249"], "note": "收藏日期从 12-08 起记录，本周为第一份周报；热点推断从下一周开始积累。"}];
+const ITEMS = {"7226231890980687163": {"desc": "绝望坡｜临时起意的夜爬真的很爽！一个小时登顶！青春哪有不疯狂的呢！#山顶的风景总要自己去看 #一起看日出 #绝望坡 #夜", "author": "", "cover": "https://p26-sign.douyinpic.com/tos-cn-i-0813/aea190fb532349d1a50a4f926e6d00c0~tplv-dy-resize-walign-adapt-aq:540:q75.jpeg?lk3s=138a59ce&x-expires=1798117200&x-signature=eLkmvtKLGqyarXqoiYtBXSDwKjA%3D&from=327834062&s=PackSourceEnum_COLLECTION&se=false&sc=cover&biz_tag=aweme_video&l=202612102116082CF5F0BDA88913C969AD"}, "7716883676185776249": {"desc": "神秘人字体 第二期 为我的笔顺错误向大家道歉 确实已经错好几年了 现在也除了一些必要的手账写字外基本都无纸化了 所以很难", "author": "", "cover": "https://p11-sign.douyinpic.com/tos-cn-i-0813c000-ce/ocfWP77ABfDLhvEE5wFDPIAZJmAPQgFsePAQcA~tplv-dy-resize-walign-adapt-aq:540:q75.jpeg?lk3s=138a59ce&x-expires=1798117200&x-signature=2PlLnWhMypXWaNo2FUvJITdLCLA%3D&from=327834062&s=PackSourceEnum_COLLECTION&se=false&sc=cover&biz_tag=aweme_video&l=20261210211418CAF5D0FA0C6952D33259"}};
+const wrap = document.getElementById('weeks');
+WEEKS.forEach((w, i) => {
+  const sec = document.createElement('section');
+  sec.className = 'week' + (i === 0 ? ' open' : '');
+  const cats = Object.entries(w.cats || {});
+  const maxC = Math.max(1, ...cats.map(c => c[1]));
+  let catHtml = cats.map(([name, n]) =>
+    `<div class="catline"><span class="cn">${name}</span><span class="cc">${n} 条</span></div>
+     <div class="catbar" style="width:${Math.round(n / maxC * 100)}%"></div>`
+  ).join('') || '<p>本周没有新增</p>';
+  let hlHtml = (w.highlights || []).map(id => {
+    const it = ITEMS[id];
+    if (!it) return '';
+    return `<a class="hl" href="https://www.iesdouyin.com/share/video/${id}" target="_blank" rel="noopener">
+      ${it.cover ? `<img src="${it.cover}" loading="lazy" alt="">` : ''}
+      <span><span class="d">${it.desc || '无标题'}</span><span class="a">${it.author || ''}</span></span></a>`;
+  }).join('');
+  sec.innerHTML = `
+    <div class="weekhead" role="button" tabindex="0" aria-expanded="${i === 0}">
+      <h2>${w.range}</h2>
+      ${w.status === 'ongoing' ? '<span class="badge">进行中</span>' : ''}
+      <span class="nums">+${w.added} / -${w.removed}</span>
+    </div>
+    <div class="weekbody">
+      <h3>分类分布</h3>${catHtml}
+      ${w.topics ? `<h3>内容倾向</h3><p>${w.topics}</p>` : ''}
+      ${w.hotspots ? `<h3>可能关注的热点</h3><p>${w.hotspots}</p>` : ''}
+      ${hlHtml ? `<h3>值得回看</h3>${hlHtml}` : ''}
+      ${w.note ? `<p class="note">${w.note}</p>` : ''}
+    </div>`;
+  const head = sec.querySelector('.weekhead');
+  const toggle = () => {
+    const open = sec.classList.toggle('open');
+    head.setAttribute('aria-expanded', open);
+  };
+  head.addEventListener('click', toggle);
+  head.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+  wrap.appendChild(sec);
+});
+(() => {
+  fetch('version.json').then(r => r.json()).then(v => {
+    if (String(v.version) !== PAGE_VER && !sessionStorage.getItem('w_reload_' + PAGE_VER)) {
+      sessionStorage.setItem('w_reload_' + PAGE_VER, '1');
+      location.reload();
+    }
+  }).catch(() => {});
+})();
+</script>
+</body>
+</html>
